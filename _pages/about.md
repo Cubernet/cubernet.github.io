@@ -63,6 +63,7 @@ I am the founder and CEO of [MAIVER](https://maiver.ai/) (极数景明), an AI-n
 
 ## News
 {: .section-heading}
+- <span style="color:#b3261e">[2026.12]</span> One paper has been accepted to **SANER 2027**.
 - <span style="color:#b3261e">[2026.11]</span> One paper has been accepted to **TMM**.
 - <span style="color:#b3261e">[2026.11]</span> 🏆 One of our papers won the **Best Paper Award** at **ACMMM 2026**!
 - <span style="color:#b3261e">[2026.10]</span> 🏆 One of our papers won the **Best Student Paper Award (Security Track)** at **Inscrypt 2026**!
@@ -70,7 +71,7 @@ I am the founder and CEO of [MAIVER](https://maiver.ai/) (极数景明), an AI-n
 - <span style="color:#b3261e">[2026.08]</span> One paper has been accepted to **TSE**.
 - <span style="color:#b3261e">[2026.07]</span> One paper has been accepted to **TDSC**.
 <details class="news-archive" markdown="1">
-<summary>Earlier News · 17</summary>
+<summary>Earlier News</summary>
 
 - <span style="color:#b3261e">[2026.07]</span> Two papers have been accepted to **ACMMM 2026**.
 - <span style="color:#b3261e">[2026.06]</span> One paper has been accepted to **电子学报**.
