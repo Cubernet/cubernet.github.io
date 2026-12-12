@@ -185,7 +185,8 @@ Selected top-venue papers <a class="scholar-badge" href="https://scholar.google.
 {: .publication-heading}
 - `TMM'26` **HLAA: Enhancing Transferable Adversarial Attacks via Layer-Aware Hierarchical Optimization**.   
   Bin Chen, Jia-Li Yin, Zhaozhe Hu, <span style="color:blue">Xiaolei Liu</span>, Wei Lin, Yuanlong Yu and Shouling Ji.  
-  In *IEEE Transactions on Multimedia*, 2026. (<span style="color:#b3261e">CCF-A</span>)   
+  In *IEEE Transactions on Multimedia*, 2026. (<span style="color:#b3261e">CCF-A</span>)
+  [[DOI](https://doi.org/10.1109/TMM.2026.3762415)]
 - `TSE'26` **PSFuzzer: A Multi-Party Protocol Fuzzer for Publish/Subscribe Protocols**.   
   Xiangpu Song, Yingpei Zeng, Xiaofeng Liu, <span style="color:blue">Xiaolei Liu</span> and Shanqing Guo.   
   In *IEEE Transactions on Software Engineering*, 2026. (<span style="color:#b3261e">CCF-A</span>)   
