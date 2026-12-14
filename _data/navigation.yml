@@ -14,3 +14,15 @@ main:
 
   - title: "Services"
     url: "/#services"
+
+zh:
+  - title: "关于我"
+    url: "#about-me"
+  - title: "MAIVER"
+    url: "#maiver"
+  - title: "思考"
+    url: "#thinking"
+  - title: "联系"
+    url: "#connect"
+  - title: "研究"
+    url: "#publications"

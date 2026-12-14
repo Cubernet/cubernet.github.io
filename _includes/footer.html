@@ -5,14 +5,14 @@
     </p>
     <div class="site-footer__meta">
       <span class="site-footer__updated">
-        Last updated <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y-%m-%d" }}</time>
+        {% if page.lang == "zh-CN" %}最近更新{% else %}Last updated{% endif %} <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y-%m-%d" }}</time>
       </span>
-      <a class="site-footer__top" href="#about-me" aria-label="Back to top">
+      <a class="site-footer__top" href="#about-me" target="_self">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="12" y1="19" x2="12" y2="5"></line>
           <polyline points="5 12 12 5 19 12"></polyline>
         </svg>
-        <span>Top</span>
+        <span>{% if page.lang == "zh-CN" %}返回顶部{% else %}Top{% endif %}</span>
       </a>
     </div>
   </div>

@@ -1,0 +1,16 @@
+# 按文章标题填写公众号原文链接。url 留空时只显示观点。
+- title: AI不再问我的那天
+  insight: 治理智能决定人类可以向 AI 委托多少权力。
+  url: "https://mp.weixin.qq.com/s/kgsNPdzd9jebtxlX5iQu7A"
+
+- title: 从“安全圣徒”到四天破发，谁偷走了 AI 安全的定义权？
+  insight: 委托的边界，应由承担行动后果的一方界定。
+  url: "https://mp.weixin.qq.com/s/nt2-6IJ45dA84ktF7xprAQ"
+
+- title: 就在刚刚，造超级智能的人劝我们别交出方向盘
+  insight: 判断行动是否越界的权力，应与执行权分离。
+  url: "https://mp.weixin.qq.com/s/fbf1V-Sq7OSX30TNjqaiEA"
+
+- title: Anthropic 喊冤，马斯克却要给 AI 找监工
+  insight: 当行动偏离委托目标时，治理智能应将决策权交还给人。
+  url: "https://mp.weixin.qq.com/s/3HypvpUb4lum3C4kAG6rVw"

@@ -9,6 +9,7 @@
   {% assign seo_title = seo_page_title | append: " | " | append: site.title %}
 {% endif %}
 {% assign seo_title = seo_title | strip_html | strip_newlines | escape_once %}
+{% assign share_title = page.share_title | default: seo_title | strip_html | strip_newlines | escape_once %}
 
 <title>{{ seo_title }}</title>
 
@@ -31,11 +32,11 @@
   {% assign seo_author_twitter = seo_author_twitter | replace: "@", "" %}
 {% endif %}
 
-<meta property="og:locale" content="en">
-<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale" content="{% if page.lang == 'zh-CN' %}zh_CN{% else %}en_US{% endif %}">
+<meta property="og:locale:alternate" content="{% if page.lang == 'zh-CN' %}en_US{% else %}zh_CN{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:title" content="{{ share_title }}">
 
 <link rel="canonical" href="{{ canonical_url | escape_once }}">
 <meta property="og:url" content="{{ canonical_url | escape_once }}">
@@ -46,23 +47,29 @@
 {% endif %}
 
 {% assign seo_image = page.image | default: site.seo.image %}
+{% if page.share_avatar %}
+  {% assign seo_image = site.author.avatar %}
+{% endif %}
 {% if seo_image %}
   {% assign seo_image_url = seo_image | absolute_url %}
   {% assign seo_image_alt = page.image_alt | default: site.seo.image_alt | default: seo_title %}
   <meta property="og:image" content="{{ seo_image_url | escape_once }}">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="{{ page.image_width | default: 1200 }}">
+  <meta property="og:image:height" content="{{ page.image_height | default: 630 }}">
   <meta property="og:image:alt" content="{{ seo_image_alt | strip_html | escape_once }}">
 {% endif %}
 
-{% if page.url == "/" %}
+{% if page.url == "/" or page.url == "/zh/" %}
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   {% include person-schema.html %}
 {% endif %}
 
 {% if seo_image %}
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:card" content="{% if page.share_avatar %}summary{% else %}summary_large_image{% endif %}">
+  <meta name="twitter:title" content="{{ share_title }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:image" content="{{ seo_image_url | escape_once }}">
   <meta name="twitter:image:alt" content="{{ seo_image_alt | strip_html | escape_once }}">

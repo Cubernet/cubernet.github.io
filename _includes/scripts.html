@@ -105,10 +105,6 @@
 
   if (!sections.length) return;
 
-  sections.forEach(function (s) {
-    s.top = s.el.getBoundingClientRect().top + window.pageYOffset;
-  });
-
   var current = null;
   var ticking = false;
 
@@ -127,11 +123,11 @@
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
 
-    var y = window.pageYOffset + OFFSET;
+    // 折叠内容、筛选结果和访客地图都会改变后续章节的位置。
     var active = sections[0];
 
     for (var i = 0; i < sections.length; i++) {
-      if (sections[i].top <= y) active = sections[i];
+      if (sections[i].el.getBoundingClientRect().top <= OFFSET) active = sections[i];
     }
 
     // 滚到底部时，最后一段可能够不到 OFFSET，强制点亮它
@@ -166,9 +162,6 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
-    sections.forEach(function (s) {
-      s.top = s.el.getBoundingClientRect().top + window.pageYOffset;
-    });
     current = null;
     onScroll();
   });
@@ -454,9 +447,10 @@
 </script>
 
 <script>
-/* 防爬邮箱一键复制：点击时才在内存中拼接地址，HTML 源码无明文邮箱 */
+/* 防爬邮箱一键复制：在浏览器中拼接地址，HTML 源码无明文邮箱 */
 (function () {
   var btns = document.querySelectorAll('.copy-email-btn');
+  var chinese = document.documentElement.lang === 'zh-CN';
   if (!btns.length) return;
 
   function fallbackCopy(text) {
@@ -472,6 +466,14 @@
   }
 
   for (var i = 0; i < btns.length; i++) {
+    var address = btns[i].previousElementSibling;
+    if (address && address.classList.contains('email-address')) {
+      var mail = document.createElement('a');
+      mail.textContent = btns[i].dataset.u + '@' + btns[i].dataset.d;
+      mail.href = 'mailto:' + mail.textContent;
+      mail.target = '_self';
+      address.replaceWith(mail);
+    }
     btns[i].addEventListener('click', function () {
       var btn = this;
       var u = btn.getAttribute('data-u');
@@ -479,15 +481,13 @@
       if (!u || !d) return;
       var email = [u, d].join('@');
 
-      var label = btn.querySelector('span');
+      var label = btn.querySelector('span') || btn;
       var done = function () {
-        if (label) label.textContent = 'Copied ✓';
-        else btn.textContent = 'Copied ✓';
+        label.textContent = chinese ? '已复制 ✓' : 'Copied ✓';
         btn.classList.add('is-copied');
         clearTimeout(btn._copyTimer);
         btn._copyTimer = setTimeout(function () {
-          if (label) label.textContent = 'Copy';
-          else btn.textContent = 'Copy';
+          label.textContent = chinese ? '复制' : 'Copy';
           btn.classList.remove('is-copied');
         }, 2000);
       };

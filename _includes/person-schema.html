@@ -1,6 +1,6 @@
 {% assign person_id = "/#person" | absolute_url %}
-{% assign profile_id = "/#profile" | absolute_url %}
-{% assign profile_url = "/" | absolute_url %}
+{% assign profile_id = canonical_url | append: "#profile" %}
+{% assign profile_url = canonical_url %}
 {% assign profile_image = site.author.avatar | absolute_url %}
 <script type="application/ld+json">
 {
@@ -8,7 +8,8 @@
   "@type": "ProfilePage",
   "@id": {{ profile_id | jsonify }},
   "url": {{ profile_url | jsonify }},
-  "name": {{ site.title | jsonify }},
+  "name": {{ page.seo_title | default: site.title | jsonify }},
+  "inLanguage": {{ page.lang | default: "en" | jsonify }},
   "dateModified": {{ site.time | date_to_xmlschema | jsonify }},
   "mainEntity": {
     "@type": "Person",
@@ -23,12 +24,14 @@
       "alternateName": "极数景明（上海）智能科技有限公司",
       "url": "https://maiver.ai/"
     },
+    {% unless page.lang == "zh-CN" %}
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "University of Electronic Science and Technology of China",
       "alternateName": "UESTC",
       "url": "https://www.uestc.edu.cn/"
     },
+    {% endunless %}
     "homeLocation": {
       "@type": "Place",
       "name": "Shanghai, China"

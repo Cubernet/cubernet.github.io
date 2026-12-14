@@ -5,7 +5,7 @@
 <div class="profile_box">
 
   <div class="author__avatar">
-    <img src="{{ author.avatar }}" class="author__avatar" alt="{{ author.name }}">
+    <img src="{{ author.avatar | relative_url }}" class="author__avatar" alt="{{ author.name }}">
   </div>
 
   {% assign name_parts = author.name | split: " (" %}
@@ -14,24 +14,32 @@
 
   <div class="author__content">
     <div class="author__name-group">
-      {% if page.url == "/" %}
+      {% if page.lang == "zh-CN" %}
+        <h1 class="author__name">{{ name_zh }}</h1>
+        <span class="author__name-zh" lang="en">{{ name_en }}</span>
+      {% elsif page.url == "/" %}
         <h1 class="author__name">{{ name_en }}</h1>
       {% else %}
         <h3 class="author__name">{{ name_en }}</h3>
       {% endif %}
-      {% if name_zh != "" and name_zh != nil %}
+      {% if page.lang != "zh-CN" and name_zh != "" and name_zh != nil %}
         <span class="author__name-zh" lang="zh-CN">{{ name_zh }}</span>
       {% endif %}
     </div>
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
-    {% if site.description %}<p class="author__tagline">{{ site.description }}</p>{% endif %}
+    {% if page.lang == "zh-CN" %}
+      <p class="author__tagline"><span>极数景明 MAIVER</span> <span>创始人兼 CEO</span></p>
+      <p class="author__field">人工智能治理</p>
+    {% elsif site.description %}
+      <p class="author__tagline">{{ site.description }}</p>
+    {% endif %}
     {% if author.location %}
       <p class="author__location">
         <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
           <circle cx="12" cy="11" r="2.2"></circle>
         </svg>
-        <span>{{ author.location }}</span>
+        <span>{% if page.lang == "zh-CN" %}中国 · 上海{% else %}{{ author.location }}{% endif %}</span>
       </p>
     {% endif %}
   </div>
@@ -41,7 +49,7 @@
     <ul class="author__urls social-icons">
       {% if author.group_page %}
         <li>
-          <a href="https://maiver.ai/" class="author__link author__link--row">
+          <a href="https://maiver.ai/{% if page.lang == 'zh-CN' %}zh/{% endif %}" class="author__link author__link--row">
             <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"></path>
@@ -168,7 +176,7 @@
     </ul>
       <div class="author__urls_sm">
       {% if author.group_page %}
-        <a href="https://maiver.ai/" title="{{ author.group_page }}" aria-label="{{ author.group_page }}">
+        <a href="https://maiver.ai/{% if page.lang == 'zh-CN' %}zh/{% endif %}" title="{{ author.group_page }}" aria-label="{{ author.group_page }}">
           <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"></path>

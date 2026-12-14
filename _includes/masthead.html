@@ -1,15 +1,26 @@
 <header class="masthead">
   <div class="masthead__inner-wrap">
-    <a class="masthead__brand" href="/#about-me">Xiaolei Liu</a>
+    {% if page.lang == "zh-CN" %}
+      {% assign navigation = site.data.navigation.zh %}
+      <a class="masthead__brand" href="#about-me" target="_self">刘小垒</a>
+    {% else %}
+      {% assign navigation = site.data.navigation.main %}
+      <a class="masthead__brand" href="/#about-me" target="_self">Xiaolei Liu</a>
+    {% endif %}
 
-    <nav id="site-nav" class="site-nav" aria-label="Primary">
+    <nav id="site-nav" class="site-nav" aria-label="{% if page.lang == 'zh-CN' %}主导航{% else %}Primary{% endif %}">
       <ul class="site-nav__list">
-        {% for link in site.data.navigation.main %}
-          <li class="site-nav__item"><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% for link in navigation %}
+          <li class="site-nav__item"><a href="{{ link.url }}" target="_self">{{ link.title }}</a></li>
         {% endfor %}
       </ul>
     </nav>
 
+    {% if page.lang == "zh-CN" %}
+      <a class="language-switch" href="{{ '/' | relative_url }}" target="_self" lang="en" hreflang="en" aria-label="English">EN</a>
+    {% else %}
+      <a class="language-switch" href="{{ '/zh/' | relative_url }}" target="_self" lang="zh-CN" hreflang="zh-CN">中文</a>
+    {% endif %}
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4.2"></circle>
