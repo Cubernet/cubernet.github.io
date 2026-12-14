@@ -266,6 +266,7 @@ Selected top-venue papers <a class="scholar-badge" href="https://scholar.google.
 {: .section-heading}
 - 中国计算机学会网络与系统安全专委会执行委员
 - 中国电子学会网络空间安全专委会委员
+- 中国人工智能学会人工智能伦理与治理工委会会员
 - 中国图象图形学学会数字媒体取证与安全专委会委员
 - 中国系统工程学会网络空间安全与治理专委会委员
 - 中国计算机学会第十三届会员代表
