@@ -172,7 +172,9 @@ html[lang="zh-CN"] {
       }
     }
 
-    p, dd { text-wrap: pretty; }
+    @media (min-width: 661px) {
+      p, dd { text-wrap: pretty; }
+    }
 
     .more-links {
       align-items: center;
@@ -200,8 +202,26 @@ html[lang="zh-CN"] {
     }
 
     .email-line { white-space: nowrap; }
+    @media (max-width: 660px) {
+      // Keep mixed Chinese and Latin prose flush with both content edges.
+      > p:not(.more-links), .openings-callout p, .contact-topics dd {
+        text-align: justify;
+        text-align-last: start;
+      }
+
+      .contact-topics {
+        display: block;
+        dt {
+          float: left;
+          margin-right: 0.75em;
+        }
+        dd + dt { clear: left; }
+        dd:not(:last-child) { margin-bottom: 0.65rem; }
+        // Keep the unbreakable email from stretching the preceding line.
+        dd:last-child { text-align: start; }
+      }
+    }
     @media (max-width: 359px) {
-      .contact-topics { column-gap: 0.6rem; }
       .email-line { font-size: 0.9rem; }
     }
     .publication-heading + ul > li { overflow-wrap: anywhere; }
